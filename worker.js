@@ -73,7 +73,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;")
 const HL=s=>s.replace(/\*([^\n*]+)\*/g,'<b class=hl>$1</b>')
 const L=s=>s.split("\n").map(l=>`<div dir=auto>${HL(esc(l))||"&nbsp;"}</div>`).join("")
 const SEPR=/\t+|\s+[|*]\s+|[  ]{3,}/
-const LB=s=>{const ls=s.split("\n"),has=ls.some(l=>SEPR.test(l.trim())),out=[],one=l=>`<div class=hm1 dir=auto>${HL(esc(l))}</div>`,by=(x,y)=>`<div class=hm dir=auto><span>${HL(esc(x))}</span><i></i><span>${HL(esc(y))}</span></div>`
+const LB=s=>{const ls=s.split("\n"),has=ls.some(l=>SEPR.test(l.trim())),out=[],one=l=>`<div class=hm1 dir=auto>${HL(esc(l))}</div>`,by=(x,y)=>`<div class=hm dir=auto><span>${HL(esc(x))}</span><span>${HL(esc(y))}</span></div>`
 if(has)for(const l of ls){if(!l.trim()){out.push("<div class=bs></div>");continue}const q=l.trim().split(SEPR).filter(Boolean);out.push(q.length>1?by(q[0],q.slice(1).join(" ")):one(l.trim()))}
 else{let b=[];const fl=()=>{while(b.length){const x=b.shift(),y=b.shift();out.push(y!=null?by(x,y):one(x))}};for(const l of ls){if(!l.trim()){fl();out.push("<div class=bs></div>");continue}b.push(l.trim())}fl()}
 return out.join("")}
@@ -126,7 +126,7 @@ ru:{start:"Приветствие и как отправлять",help:"Спра
 zh:{start:"欢迎与投稿方式",help:"格式指南",remaining:"剩余浏览器时间与默认字体",setfont:"设置默认字体组合",clearfont:"清除默认字体组合",clearstyle:"清除已存样式",queue:"定时发布",timezone:"设置定时发布时区",setcolor:"设置自定义强调色",ban:"屏蔽用户",unban:"取消屏蔽用户"}}
 const CMP=(t,w,c)=>"<b>📖 "+t+"</b>\n"+["start","help","remaining","setfont","clearfont","clearstyle","setcolor","queue","timezone","ban","unban"].map((k,n)=>"/"+k+" — "+esc(c[k])+(n>1?" <i>("+w+")</i>":"")).join("\n")
 const LG={en:{st:"Welcome to beyond Articulation ✨\n\nSend me a poem with the author's name on the last line, a word with the word and its pronunciation on the first line and its meaning below, or any text or saying. For all of them you can add an optional translation: leave two blank lines before it (see /help). I'll pass it to the admin for review. If it's accepted, it will be published in the channel.",
-hl:["<b>📖 How to send a poem</b>\nLast line = author's name, everything above it = the poem.\n"+E1+"\nOptional translation (for non-English poems): leave <b>two blank lines</b> after the poem.\nFor a classical two-column look, put <code> * </code> or a tab between the two halves of each line, then pick <b>Beyt</b> in ⚙️ Style: the right half comes first and the left half sits a little lower. Without a separator, every two lines become one beyt.\n"+E2,
+hl:["<b>📖 How to send a poem</b>\nLast line = author's name, everything above it = the poem.\n"+E1+"\nOptional translation (for non-English poems): leave <b>two blank lines</b> after the poem.\nFor a classical two-column look, put <code> * </code> or a tab between the two halves of each line, then pick <b>Beyt</b> in ⚙️ Style: the right half comes first and the left half goes on the next line, at the left, so a half is never cut in two. Without a separator, every two lines become one beyt.\n"+E2,
 "<b>📖 How to send a word</b>\nLine 1 = the word (pronunciation optional, in <code>(parens)</code>, <code>[brackets]</code> or <code>/slashes/</code>), everything below = its meaning. An optional translation works the same way: leave <b>two blank lines</b> after the meaning.\n"+E3,
 "<b>📖 How to send a text or saying</b>\nJust write it. The author is optional: a last line starting with <code>—</code> (or <code>--</code> / <code>~</code>) is the author. Leave it out to post without one, or switch it off later in ⚙️ Style → ✨ Effects. For a second name (e.g. a translator), add <code> / </code> after the author. To list only part of it, start a line with <code>- </code> for a bullet or <code>1. </code> for a numbered item. Wrap a phrase in <code>*asterisks*</code> to highlight it in color. An optional translation works the same way: leave <b>two blank lines</b> after the text.\n"+E4+"\nVery long texts are split into several images automatically.",
 "<b>📖 After sending</b>\nTap <b>Poem</b>, <b>Word</b> or <b>Text</b>. Once accepted, the admin picks fonts, mood, shade, border, layout and background before it goes to the channel. You can send up to 5 submissions per hour, and repeated texts are ignored.",
@@ -135,7 +135,7 @@ ty:"Type?",tn:["Poem","Word","Text"],no:{p:"poem",w:"word",x:"text",m:"meaning",
 pe:"✏️ Reply to this message with the corrected text.",pj:"❌ Reply with a short reason for the submitter (send - for none).",pq:"🕒 Reply with when to post:\n• 2026-11-25 18:00\n• in 2h\n• tomorrow 09:00\n• daily 18:00 (one per day)",qd:"🕒 Queued for {}",qf:"The queue is full (30 posts).",qb:"I can't read that time. Try 2026-11-25 18:00, in 2h, tomorrow 09:00 or daily 18:00.",qe:"The queue is empty.",qh:"🕒 Queue · times in {}",qm:"🕒 Posted from the queue ✓",sp:{b:"You can't send submissions.",r:"Too many submissions. Please try again later.",d:"This text was already sent."},bz:"🚫 Blocked {}",ub:"✅ Unblocked {}",bu:"Usage: /ban 123456789, or reply to a submission notice with /ban.",tz:"🌍 Timezone set to {} · now {}",tu:"Usage: /timezone +3:30",cc:"Saved styles cleared.",
 rm:"📊 Browser time today\nUsed: {}\nLeft: {} of 10m\nResets in {} (00:00 UTC)\n\nCounts only images made by this bot.\n\nDefault font: {}",nf:"none (use /setfont)",ds:"Default main font? Tap its number.",d2:"Default author / meaning font? Tap its number.",d3:"Default translation font? Tap its number.",dd:"Default font set ✓",dc:"Default font cleared.",bg:{},bn:{},al:{},zn:[],cm:CM.en},
 fa:{st:"به beyond Articulation خوش آمدید ✨\n\nشعر را همراه نام شاعر در خط آخر بفرستید، یا یک واژه را با تلفظ آن در خط اول و معنی‌اش در زیر آن، یا هر متن و جمله‌ای. برای همهٔ آن‌ها می‌توانید ترجمه‌ای اختیاری اضافه کنید: پیش از آن دو خط خالی بگذارید (به /help نگاه کنید). آن را برای بررسی به مدیر می‌فرستم و اگر پذیرفته شود در کانال منتشر خواهد شد.",
-hl:["<b>📖 ارسال شعر</b>\nخط آخر = نام شاعر، همهٔ خط‌های بالاتر = شعر.\n"+E1+"\nترجمهٔ اختیاری (برای شعرهای غیرانگلیسی): بعد از شعر <b>دو خط خالی</b> بگذارید.\nبرای چیدمان دو ستونی کلاسیک، میان دو مصرع هر خط <code> * </code> یا یک تب بگذارید و در ⚙️ سبک «بیت» را انتخاب کنید: مصرع اول سمت راست و مصرع دوم کمی پایین‌تر در سمت چپ می‌آید. اگر جداکننده نگذارید، هر دو خط یک بیت می‌شود.\n"+E2,
+hl:["<b>📖 ارسال شعر</b>\nخط آخر = نام شاعر، همهٔ خط‌های بالاتر = شعر.\n"+E1+"\nترجمهٔ اختیاری (برای شعرهای غیرانگلیسی): بعد از شعر <b>دو خط خالی</b> بگذارید.\nبرای چیدمان دو ستونی کلاسیک، میان دو مصرع هر خط <code> * </code> یا یک تب بگذارید و در ⚙️ سبک «بیت» را انتخاب کنید: مصرع اول سمت راست و مصرع دوم در خط بعد سمت چپ می‌آید تا هیچ مصرعی نصف نشود. اگر جداکننده نگذارید، هر دو خط یک بیت می‌شود.\n"+E2,
 "<b>📖 ارسال واژه</b>\nخط اول = واژه (تلفظ اختیاری است، داخل <code>(پرانتز)</code>، <code>[کروشه]</code> یا <code>/اسلش/</code>)، هرچه زیر آن باشد = معنی. ترجمهٔ اختیاری هم همین‌طور است: بعد از معنی <b>دو خط خالی</b> بگذارید.\n"+E3,
 "<b>📖 ارسال متن یا جمله</b>\nفقط بنویسید. نام نویسنده اختیاری است: خط آخری که با <code>—</code> (یا <code>--</code> / <code>~</code>) شروع شود نام نویسنده است. اگر نمی‌خواهید، آن را ننویسید یا بعداً در ⚙️ سبک ← ✨ افکت‌ها خاموشش کنید. برای آوردن فقط بخشی از متن به‌صورت فهرست، خط را با <code>- </code> برای گلوله یا <code>1. </code> برای شماره‌دار شروع کنید. برای هایلایت‌کردن یک عبارت، آن را میان <code>*ستاره*</code> بگذارید. ترجمهٔ اختیاری هم همین‌طور است: بعد از متن <b>دو خط خالی</b> بگذارید.\n"+E4+"\nمتن‌های بسیار طولانی خودکار به چند تصویر تقسیم می‌شوند.",
 "<b>📖 بعد از ارسال</b>\nروی <b>شعر</b>، <b>واژه</b> یا <b>متن</b> بزنید. پس از پذیرش، مدیر فونت، حال‌وهوا، رنگ، حاشیه، چیدمان و پس‌زمینه را انتخاب می‌کند و بعد در کانال منتشر می‌شود. هر ساعت حداکثر ۵ ارسال مجاز است و متن‌های تکراری نادیده گرفته می‌شوند.",
@@ -194,19 +194,18 @@ const inner=`<div class=a dir=auto>${t=="w"?esc(a):t=="x"?LT(a,md):tc?LB(a):L(a)
 const patJs=pat?`const ic=${j(g.map(n=>IC[n]))},ac=${j(ac)},pw=w.offsetWidth,ph=w.offsetHeight,cell=185,cols=Math.max(3,Math.round(pw/cell)),rows=Math.max(3,Math.round(ph/cell)),cw=pw/cols,ch=ph/rows,mx=Math.max(14,Math.min(cw,ch)*.55);let s="";
 for(let ri=0;ri<rows;ri++)for(let ci=0;ci<cols;ci++){if(Math.random()<.18)continue;const sz=Math.round(mx*(.45+Math.random()*.55)),rt=Math.floor(Math.random()*360),op=(.07+Math.random()*.18).toFixed(2),px=((ci+.5)*cw+(Math.random()*.5-.25)*cw).toFixed(1),py=((ri+.5)*ch+(Math.random()*.5-.25)*ch).toFixed(1);s+='<svg viewBox="0 0 24 24" style="position:absolute;left:'+px+'px;top:'+py+'px;width:'+sz+'px;height:'+sz+'px;transform:translate(-50%,-50%) rotate('+rt+'deg);opacity:'+op+';color:'+ac+'">'+ic[Math.floor(Math.random()*ic.length)]+'</svg>'}
 w.querySelector(".bg").innerHTML=s;`:""
-const fit=`const w=document.getElementById("w"),a=c.querySelector(".a"),TC=${tc?1:0},MV=${MH},CV=${tc?CX+84:CX},TY=${j(t)},SC=${SCL[zz.n]},nL=a.children.length,nC=(a.textContent||"").length
+const fit=`const w=document.getElementById("w"),a=c.querySelector(".a"),TC=${tc?1:0},PL=${tc&&!bvc?1:0},MV=${MH},CV=${tc?CX+84:CX},TY=${j(t)},SC=${SCL[zz.n]},nL=a.children.length,nC=(a.textContent||"").length
 const ov=()=>{if(!TC)return false;const cr=c.getBoundingClientRect();return[...c.querySelectorAll(".hm span")].some(q=>{const r=q.getBoundingClientRect();return r.left<cr.left-1||r.right>cr.right+1})}
-let WR=0
-const ok=(s,nw)=>{c.style.fontSize=s+"px";c.classList.toggle("wr",!!WR);a.style.whiteSpace=nw?"nowrap":"";return c.offsetHeight<=MV&&(!nw||a.scrollWidth<=a.clientWidth+1)&&!ov()}
+const ok=(s,nw)=>{c.style.fontSize=s+"px";a.style.whiteSpace=nw?"nowrap":"";return c.offsetHeight<=MV&&(!nw||a.scrollWidth<=a.clientWidth+1)&&!ov()}
 const bs=(lo,hi,nw)=>{if(ok(hi,nw))return hi;if(!ok(lo,nw))return lo;while(hi-lo>1){const m=(lo+hi)>>1;if(ok(m,nw))lo=m;else hi=m}return lo}
 let base,lim
 if(TY=="w"){const o=a.style.cssText;a.style.display="inline-block";a.style.whiteSpace="nowrap";c.style.fontSize="100px";const ew=a.getBoundingClientRect().width||1;a.style.cssText=o;lim=bs(36,300,false);base=Math.min(lim,Math.max(40,Math.min(${WORD_MAX},Math.floor(100*CV/ew))))}
-else if(TY=="p"&&TC){lim=bs(30,300,false);if(lim<50){WR=1;lim=bs(30,300,false)}base=Math.min(WR?60:96,lim)}
+else if(TY=="p"&&TC){lim=bs(30,300,false);if(PL&&lim<46){c.classList.remove("pc");c.classList.add("bst");lim=bs(30,300,false)}base=Math.min(96,lim)}
 else if(TY=="p"){lim=bs(30,300,false);const fn=bs(30,300,true),cap=nL<=2?104:nL<=4?96:nL<=6?88:80;base=Math.min(cap,fn>=56?fn:Math.min(lim,56))}
 else{lim=bs(30,300,false);base=Math.min(lim,Math.round(Math.max(56,Math.min(104,104-(nC-40)*.2))))}
 let f=Math.max(30,SC<=1?Math.round(base*SC):Math.min(lim,Math.round(base*SC)))
-a.style.whiteSpace="";c.classList.toggle("wr",!!WR);c.style.fontSize=f+"px"
-if(TC&&(c.offsetHeight>MV||ov())){c.classList.add("wr");WR=1;while((c.offsetHeight>MV||ov())&&f>30){f-=2;c.style.fontSize=f+"px"}}
+a.style.whiteSpace="";c.style.fontSize=f+"px"
+while(TC&&(c.offsetHeight>MV||ov())&&f>30){f-=2;c.style.fontSize=f+"px"}
 const bd=document.querySelector(".bd"),wk=document.querySelector(".wk")
 if(wk){const r0=wk.getBoundingClientRect(),b0=w.getBoundingClientRect();let dx=0,dy=0;if(r0.left<b0.left+30)dx=b0.left+30-r0.left;else if(r0.right>b0.right-30)dx=b0.right-30-r0.right;if(r0.top<b0.top+26)dy=b0.top+26-r0.top;else if(r0.bottom>b0.bottom-26)dy=b0.bottom-26-r0.bottom;if(dx||dy)wk.style.translate=dx+"px "+dy+"px"}
 if(bd&&wk){const r=wk.getBoundingClientRect(),b=w.getBoundingClientRect(),g=16,x=Math.max(0,r.left-b.left-g),y=Math.max(0,r.top-b.top-g),x2=Math.min(b.width,r.right-b.left+g),y2=Math.min(b.height,r.bottom-b.top+g);if(x2>x&&y2>y){const m="linear-gradient(#000,#000) 0 0/100% 100% no-repeat,linear-gradient(#000,#000) "+x+"px "+y+"px/"+(x2-x)+"px "+(y2-y)+"px no-repeat";bd.style.webkitMask=m;bd.style.mask=m;bd.style.webkitMaskComposite="xor";bd.style.maskComposite="exclude"}}
@@ -322,24 +321,19 @@ html,body{margin:0;background:${bg}}
 .s2{display:block;font-size:.55em;font-weight:400;opacity:.7;margin-top:.3em}
 .s span{display:inline-block;padding:0 .7em .25em;border-bottom:3px solid ${ac}}
 .hl{color:${ac};font-weight:inherit}
-.hm{display:grid;grid-template-columns:1fr 1fr;column-gap:.9em;align-items:start;text-align:center}
-.hm span{white-space:nowrap}
-.wr .hm span{white-space:normal}
-.hm i{display:none}
+.hm{display:flex;flex-direction:column;margin-bottom:.8em}
+.hm span{white-space:nowrap;align-self:flex-start}
+.hm span:last-child{align-self:flex-end}
 .hm1{text-align:center}
+.pc .hm{display:grid;grid-template-columns:1fr 1fr;column-gap:.9em;align-items:start;text-align:center}
+.pc .hm span,.pc .hm span:last-child{align-self:auto}
 .bs{height:.7em}
-.bst .hm,.bwd .hm,.bcd .hm{margin-bottom:.5em}
-.bst .hm span+i+span,.bwd .hm span+i+span,.bcd .hm span+i+span{margin-top:.6em}
-.bwd .hm{grid-template-columns:auto auto;justify-content:space-between}
-.bwd .hm span:first-child{text-align:start}
-.bwd .hm span+i+span{text-align:end}
-.bsp .hm{margin-bottom:.8em}
-.bsp .hm span+i+span{margin-top:1.15em;padding-inline-start:.35em}
-.bsp .hm span:first-child{padding-inline-end:.35em}
-.bdv .hm,.bor .hm{grid-template-columns:1fr auto 1fr;column-gap:.7em;align-items:center;margin-bottom:.35em}
-.bdv .hm i{display:block;width:2px;height:1.25em;background:${ac};opacity:.55}
-.bor .hm i{display:block;width:.26em;height:.26em;background:${ac};transform:rotate(45deg)}
-.bcd .hm+.hm{border-top:1px solid color-mix(in srgb,${ac} 40%,transparent);padding-top:.5em}
+.bwd .hm{margin-bottom:.9em;row-gap:.2em}
+.bsp .hm{padding-inline:6%}
+.bdv .hm{margin-bottom:.45em}
+.bdv .hm+.hm{border-top:1px solid color-mix(in srgb,${ac} 40%,transparent);padding-top:.5em}
+.bor .hm+.hm:before{content:"";display:block;width:.26em;height:.26em;background:${ac};transform:rotate(45deg);margin:.1em auto .6em}
+.bcd .hm{background:color-mix(in srgb,${ac} 9%,transparent);border-radius:.4em;padding:.35em .7em;margin-bottom:.4em}
 .bu,.nm{position:relative;padding-inline-start:1.5em}
 .nm:before{content:attr(data-n)".";position:absolute;inset-inline-start:0;color:${ac};font-size:.6em;line-height:2.3}
 .bu:before{content:"";position:absolute;inset-inline-start:.3em;top:.6em;width:.28em;height:.28em;background:${ac};transform:rotate(45deg)}
@@ -349,7 +343,7 @@ html,body{margin:0;background:${bg}}
 .wc{position:absolute;left:0;right:0;bottom:${wpos==7&&wmod!=3?146:100}px;z-index:3;text-align:center;direction:ltr;font-family:${st(B)};font-size:26px;opacity:.55}
 .wk{position:absolute;z-index:4;display:flex;align-items:center;gap:.4em;direction:ltr;font-family:${st(B)};color:${fg};opacity:${wop};pointer-events:none;${[wpos<3?"top:26px":wpos<6?"top:50%":"bottom:26px",wpos%3==0?"left:30px":wpos%3==1?"left:50%":"right:30px"].join(";")};transform:translate(${wpos%3==1?"-50%":"0"},${wpos>=3&&wpos<6?"-50%":"0"}) rotate(${WDEG[wm.r]}deg);font-size:${WPX[wm.s]}px;white-space:nowrap}
 .wk svg{width:1.3em;height:1.3em}
-</style><div id=w class="g${bm}">${bm==16&&cbgUrl?`<div class=cp style="background-image:url('${cbgUrl}')"></div>`:""}<div class=bg></div>${bt||bm==12?`<div class=bd>${bm==12?`<div class="bx nf"></div>`:""}${bt?`<div class="bx b${bt}"></div>`:""}</div>`:""}<div id=c class="${lay=="Quote"?"qt":""} ${bvc}">${inner}</div>${sl?`<div class=pg>${sl[0]+1} / ${sl[1]}</div>`:""}${wc?`<div class=wc>${wn} ${wnl[0]} · ${wmin} ${wnl[1]}</div>`:""}${wmod==3?"":`<div class=wk>${wmod==1?"":`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.04 15.47l-.38 5.33c.54 0 .78-.23 1.06-.51l2.55-2.43 5.29 3.85c.97.53 1.65.25 1.91-.9L23.2 3.64h.01c.3-1.4-.5-1.95-1.45-1.6L.9 10.1c-1.37.53-1.35 1.3-.24 1.65l5.3 1.65L18.6 5.3c.6-.4 1.15-.17.7.23z"/></svg>`}${wmod==2?"":"<span>@BeyondArticulation</span>"}</div>`}</div>${RD(V,a+" "+p+" "+c+" "+me,fit)}`,CW,SQh]}
+</style><div id=w class="g${bm}">${bm==16&&cbgUrl?`<div class=cp style="background-image:url('${cbgUrl}')"></div>`:""}<div class=bg></div>${bt||bm==12?`<div class=bd>${bm==12?`<div class="bx nf"></div>`:""}${bt?`<div class="bx b${bt}"></div>`:""}</div>`:""}<div id=c class="${lay=="Quote"?"qt":""} ${bvc} ${tc&&!bvc?"pc":""}">${inner}</div>${sl?`<div class=pg>${sl[0]+1} / ${sl[1]}</div>`:""}${wc?`<div class=wc>${wn} ${wnl[0]} · ${wmin} ${wnl[1]}</div>`:""}${wmod==3?"":`<div class=wk>${wmod==1?"":`<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.04 15.47l-.38 5.33c.54 0 .78-.23 1.06-.51l2.55-2.43 5.29 3.85c.97.53 1.65.25 1.91-.9L23.2 3.64h.01c.3-1.4-.5-1.95-1.45-1.6L.9 10.1c-1.37.53-1.35 1.3-.24 1.65l5.3 1.65L18.6 5.3c.6-.4 1.15-.17.7.23z"/></svg>`}${wmod==2?"":"<span>@BeyondArticulation</span>"}</div>`}</div>${RD(V,a+" "+p+" "+c+" "+me,fit)}`,CW,SQh]}
 const SM=(t,x,k)=>{const[,p,c,me]=PS(t,x);return(k==1?(t=="w"?c||p:c.replace(/^[—–~\s]+/,"")):k==2?me:"").split("\n")[0].trim()||(t=="w"?W(x)[0]:x.split("\n")[0])||"Aa"}
 const DS=["Shall I compare  ·  دلا نزد کسی","— William Blake  ·  — حافظ","A translated line  ·  ترجمهٔ یک بیت"]
 const S=(t,x,k=0,ov)=>{const s=ov||SM(t,x,k)
